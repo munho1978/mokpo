@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>보건복지 정보포털 | 국민과 함께하는 건강한 내일</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">본문 바로가기</a>
+
+  <!-- 상단 유틸리티 바 -->
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="gov-badge">
+          <svg class="taegeuk-icon" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="48" fill="#ffffff" />
+            <path d="M50 2 A48 48 0 0 1 98 50 A24 24 0 0 1 50 50 A24 24 0 0 0 2 50 A48 48 0 0 1 50 2 Z" fill="#CD2E3A" />
+            <path d="M2 50 A48 48 0 0 0 50 98 A48 48 0 0 0 98 50 A24 24 0 0 1 50 50 A24 24 0 0 0 2 50 Z" fill="#0047A0" />
+          </svg>
+          대한민국 정부 공식 정보포털 · 보건복지부
+        </span>
+        <span class="hotline">보건복지상담센터 <strong>☎ 129</strong> (24시간 긴급·위기상담)</span>
+      </div>
+      <div class="utility-right">
+        <div class="font-controls" aria-label="글자 크기 조절">
+          <span>글자크기</span>
+          <button type="button" id="font-decrease" aria-label="글자 작게">A-</button>
+          <button type="button" id="font-reset" aria-label="글자 기본 크기">기본</button>
+          <button type="button" id="font-increase" aria-label="글자 크게">A+</button>
+        </div>
+        <button type="button" id="contrast-toggle" class="contrast-btn" aria-pressed="false">고대비</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 헤더 및 내비게이션 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="보건복지부 정보포털 홈">
+        <span class="logo-mark gov-logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="32" height="32">
+            <circle cx="50" cy="50" r="46" fill="#ffffff" />
+            <path d="M50 4 A46 46 0 0 1 96 50 A23 23 0 0 1 50 50 A23 23 0 0 0 4 50 A46 46 0 0 1 50 4 Z" fill="#CD2E3A" />
+            <path d="M4 50 A46 46 0 0 0 50 96 A46 46 0 0 0 96 50 A23 23 0 0 1 50 50 A23 23 0 0 0 4 50 Z" fill="#0047A0" />
+          </svg>
+        </span>
+        <span class="logo-text">
+          <strong>보건복지부 정보포털</strong>
+          <small>국민의 건강과 행복한 삶을 위한 정책 안내</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="주 메뉴">
+        <ul>
+          <li><a href="#core-tasks">주요업무</a></li>
+          <li><a href="#lifecycle">생애주기별 복지</a></li>
+          <li><a href="#notices">알림·소식</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+          <li><a href="#support">상담·연락처</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- 모바일 내비게이션 -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden>
+      <ul>
+        <li><a href="#core-tasks">주요업무</a></li>
+        <li><a href="#lifecycle">생애주기별 복지</a></li>
+        <li><a href="#notices">알림·소식</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#support">상담·연락처</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- 히어로 섹션 -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <span class="hero-tag">국민 중심 보건·복지 서비스</span>
+          <h1>국민의 건강한 삶과<br />든든한 복지를 연결합니다</h1>
+          <p>
+            보건의료, 사회복지, 아동·노인 돌봄, 연금·건강보험까지<br />
+            보건복지의 핵심 업무와 지원 제도를 한눈에 확인하세요.
+          </p>
+
+          <form class="hero-search" id="portal-search-form" role="search">
+            <label for="portal-search-input" class="sr-only">정책 또는 복지 서비스 검색</label>
+            <input
+              type="search"
+              id="portal-search-input"
+              placeholder="궁금한 정책이나 지원 제도를 검색하세요 (예: 기초연금, 긴급복지, 건강검진)"
+              autocomplete="off"
+            />
+            <button type="submit">검색</button>
+          </form>
+
+          <div class="popular-keywords" aria-label="추천 검색어">
+            <span>자주 찾는 검색어:</span>
+            <button type="button" class="keyword-chip" data-keyword="기초연금">기초연금</button>
+            <button type="button" class="keyword-chip" data-keyword="긴급복지">긴급복지</button>
+            <button type="button" class="keyword-chip" data-keyword="아동수당">아동수당</button>
+            <button type="button" class="keyword-chip" data-keyword="건강검진">건강검진</button>
+          </div>
+        </div>
+
+        <div class="hero-quick-grid" aria-label="주요 민원 바로가기">
+          <a href="#core-tasks" class="quick-card" data-filter="welfare">
+            <img src="images/menu-welfare.jpg" alt="기초생활보장" class="quick-thumb" />
+            <strong>기초생활보장</strong>
+            <span>생계·의료·주거·교육 급여</span>
+          </a>
+          <a href="#core-tasks" class="quick-card" data-filter="health">
+            <img src="images/menu-health.jpg" alt="보건·의료 정책" class="quick-thumb" />
+            <strong>보건·의료 정책</strong>
+            <span>필수의료·건강검진·감염병</span>
+          </a>
+          <a href="#core-tasks" class="quick-card" data-filter="family">
+            <img src="images/menu-family.jpg" alt="임신·출산·보육" class="quick-thumb" />
+            <strong>임신·출산·보육</strong>
+            <span>부모급여·아동수당·보육료</span>
+          </a>
+          <a href="#core-tasks" class="quick-card" data-filter="senior">
+            <img src="images/menu-senior.jpg" alt="노인·장애인 돌봄" class="quick-thumb" />
+            <strong>노인·장애인 돌봄</strong>
+            <span>기초연금·장기요양·활동지원</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 주요 업무 소개 -->
+    <section id="core-tasks" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">CORE RESPONSIBILITIES</span>
+            <h2>보건복지 주요 업무</h2>
+            <p>국민의 삶과 밀접한 5대 핵심 분야별 주요 정책과 추진 내용을 안내합니다.</p>
+          </div>
+        </div>
+
+        <div class="tab-bar" role="tablist" aria-label="주요 업무 분야">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-category="all">전체보기</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="health">보건·의료</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="welfare">사회복지·포용</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="family">인구·아동·가족</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="senior">노인·장애인</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-category="insurance">연금·건강보험</button>
+        </div>
+
+        <div class="cards-grid" id="tasks-grid">
+          <!-- JS로 렌더링 -->
+        </div>
+        <p class="empty-state" id="tasks-empty" hidden>검색 조건에 일치하는 주요 업무가 없습니다. 다른 키워드로 검색해 주세요.</p>
+      </div>
+    </section>
+
+    <!-- 생애주기별 맞춤 복지 -->
+    <section id="lifecycle" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">LIFE-CYCLE WELFARE</span>
+            <h2>생애주기별 맞춤 복지 안내</h2>
+            <p>연령과 상황에 맞는 대표적인 보건복지 지원 제도를 선택해 확인해 보세요.</p>
+          </div>
+        </div>
+
+        <div class="lifecycle-pills" role="tablist" aria-label="생애주기 선택">
+          <button type="button" class="pill-btn active" data-stage="infant">임신·영유아</button>
+          <button type="button" class="pill-btn" data-stage="youth">아동·청소년</button>
+          <button type="button" class="pill-btn" data-stage="young">청년</button>
+          <button type="button" class="pill-btn" data-stage="middle">중장년</button>
+          <button type="button" class="pill-btn" data-stage="senior">어르신</button>
+        </div>
+
+        <div class="lifecycle-panel" id="lifecycle-panel">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 알림·소식 및 보도자료 -->
+    <section id="notices" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">NEWS &amp; NOTICES</span>
+            <h2>알림·소식 및 주요 정책 안내</h2>
+            <p>국민에게 꼭 필요한 최신 보건복지 소식과 제도 변경 사항을 전해드립니다.</p>
+          </div>
+          <div class="notice-filters">
+            <button type="button" class="filter-chip active" data-notice="all">전체</button>
+            <button type="button" class="filter-chip" data-notice="정책">정책안내</button>
+            <button type="button" class="filter-chip" data-notice="공지">공지사항</button>
+            <button type="button" class="filter-chip" data-notice="모집">지원모집</button>
+          </div>
+        </div>
+
+        <div class="notice-list" id="notice-list">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 자주 묻는 질문 -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">FAQ</span>
+            <h2>자주 묻는 질문</h2>
+            <p>국민들이 가장 많이 문의하는 보건복지 서비스 이용 방법을 정리했습니다.</p>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 상담 및 긴급 연락처 -->
+    <section id="support" class="section">
+      <div class="container">
+        <div class="support-banner">
+          <div class="support-info">
+            <span class="section-eyebrow">24/7 CITIZEN SUPPORT</span>
+            <h2>도움이 필요할 땐 언제든 연락하세요</h2>
+            <p>
+              갑작스러운 위기 상황, 복지 서비스 신청 방법, 건강·의료 상담까지<br />
+              전문 상담원이 친절하고 신속하게 안내해 드립니다.
+            </p>
+          </div>
+          <div class="support-cards">
+            <div class="support-card">
+              <span class="support-num">129</span>
+              <strong>보건복지상담센터</strong>
+              <p>복지제도 안내, 긴급복지지원, 위기상담 (24시간 운영)</p>
+            </div>
+            <div class="support-card">
+              <span class="support-num">109</span>
+              <strong>자살예방 상담전화</strong>
+              <p>정신건강 및 심리 위기 상담 (24시간 무료)</p>
+            </div>
+            <div class="support-card">
+              <span class="support-num">1339</span>
+              <strong>질병관리청 콜센터</strong>
+              <p>감염병 예방접종, 해외여행 감염병 안내</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>보건복지 정보포털</strong>
+        <p>국민의 건강과 행복한 삶을 위한 보건복지 주요 업무 안내 포털입니다.</p>
+        <p class="footer-meta">대표전화: 129 (보건복지상담센터) | 온라인 신청: 복지로(bokjiro.go.kr)</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h3>관련 기관</h3>
+          <ul>
+            <li><a href="https://www.mohw.go.kr" target="_blank" rel="noopener noreferrer">보건복지부</a></li>
+            <li><a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener noreferrer">복지로</a></li>
+            <li><a href="https://www.nhis.or.kr" target="_blank" rel="noopener noreferrer">국민건강보험공단</a></li>
+            <li><a href="https://www.nps.or.kr" target="_blank" rel="noopener noreferrer">국민연금공단</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>이용 안내</h3>
+          <ul>
+            <li><a href="#core-tasks">주요업무 안내</a></li>
+            <li><a href="#lifecycle">생애주기별 복지</a></li>
+            <li><a href="#faq">자주 묻는 질문</a></li>
+            <li><a href="#support">긴급 상담전화</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <span>© 2026 보건복지 정보포털. 본 페이지는 국민 정보전달을 위해 제작된 안내 포털입니다.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 상세 보기 모달 -->
+  <div class="modal-backdrop" id="detail-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <span class="modal-badge" id="modal-category"></span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="닫기">✕</button>
+      </div>
+      <h3 id="modal-title"></h3>
+      <p class="modal-summary" id="modal-summary"></p>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary" id="modal-close-btn">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
